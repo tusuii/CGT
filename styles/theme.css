@@ -1,0 +1,373 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap');
+
+:root {
+  --bg:           #080c10;
+  --surface:      #0f1419;
+  --surface-2:    #161e27;
+  --border:       #1e2d3d;
+  --cyan:         #00e5ff;
+  --amber:        #ffab00;
+  --blue-edge:    #2979ff;
+  --red-edge:     #ff1744;
+  --green:        #00e676;
+  --text:         #cdd9e5;
+  --muted:        #4a5568;
+  --font-mono:    'IBM Plex Mono', 'Fira Mono', monospace;
+  --font-serif:   'Libre Baskerville', Georgia, serif;
+  --font-ui:      'IBM Plex Sans', system-ui, sans-serif;
+}
+
+/* ── Global resets ─────────────────────────────────── */
+.stApp {
+  background-color: var(--bg) !important;
+  color: var(--text) !important;
+}
+
+.block-container {
+  padding-top: 1.5rem !important;
+  max-width: 1200px !important;
+}
+
+/* ── Sidebar ───────────────────────────────────────── */
+[data-testid="stSidebar"] {
+  background-color: var(--surface) !important;
+  border-right: 1px solid var(--border) !important;
+}
+
+[data-testid="stSidebar"] .stRadio label {
+  font-family: var(--font-mono) !important;
+  font-size: 0.85rem !important;
+  color: var(--text) !important;
+}
+
+/* ── Lab panel ─────────────────────────────────────── */
+.lab-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--cyan);
+  border-radius: 2px;
+  padding: 1.5rem;
+  font-family: var(--font-mono);
+  margin-bottom: 1rem;
+}
+
+.lab-panel-amber {
+  border-top-color: var(--amber) !important;
+}
+
+.lab-panel-red {
+  border-top-color: var(--red-edge) !important;
+}
+
+/* ── Position badges ───────────────────────────────── */
+.p-position {
+  display: inline-block;
+  color: var(--bg);
+  background: var(--cyan);
+  padding: 2px 12px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+  border-radius: 1px;
+}
+
+.n-position {
+  display: inline-block;
+  color: var(--bg);
+  background: var(--amber);
+  padding: 2px 12px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+  border-radius: 1px;
+}
+
+.l-position {
+  display: inline-block;
+  color: #fff;
+  background: var(--blue-edge);
+  padding: 2px 12px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+  border-radius: 1px;
+}
+
+.r-position {
+  display: inline-block;
+  color: #fff;
+  background: var(--red-edge);
+  padding: 2px 12px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+  border-radius: 1px;
+}
+
+/* ── Theory / theorem cards ────────────────────────── */
+.theorem-card {
+  border-left: 3px solid var(--cyan);
+  padding: 0.75rem 1.25rem;
+  background: var(--surface-2);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--text);
+  margin: 0.75rem 0;
+  border-radius: 0 2px 2px 0;
+}
+
+.insight-card {
+  border-left: 3px solid var(--amber);
+  padding: 0.75rem 1.25rem;
+  background: var(--surface-2);
+  font-family: var(--font-serif);
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: var(--text);
+  margin: 0.75rem 0;
+  border-radius: 0 2px 2px 0;
+}
+
+/* ── XOR / binary table ────────────────────────────── */
+.xor-table {
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.xor-table td, .xor-table th {
+  padding: 4px 10px;
+  border-bottom: 1px solid var(--border);
+  text-align: center;
+  color: var(--text);
+}
+
+.xor-table th {
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.xor-row td {
+  color: var(--cyan);
+  border-top: 1px solid var(--border);
+  font-weight: 700;
+}
+
+.xor-highlight {
+  color: var(--amber) !important;
+  font-weight: 700;
+}
+
+/* ── Metric display ────────────────────────────────── */
+.metric-box {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  padding: 0.75rem 1rem;
+  font-family: var(--font-mono);
+  text-align: center;
+  border-radius: 2px;
+}
+
+.metric-value {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.metric-label {
+  font-size: 0.7rem;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+/* ── Heap display ──────────────────────────────────── */
+.heap-container {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-end;
+  padding: 1rem 0;
+  flex-wrap: wrap;
+}
+
+.heap-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.heap-stone {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--cyan);
+  display: inline-block;
+}
+
+.heap-stone-selected {
+  background: var(--amber) !important;
+}
+
+.heap-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+/* ── Nav labels ────────────────────────────────────── */
+.nav-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.5rem 0 0.25rem;
+}
+
+/* ── Section headers ───────────────────────────────── */
+h1, h2, h3 {
+  font-family: var(--font-mono) !important;
+  color: var(--text) !important;
+}
+
+h1 { letter-spacing: -0.02em; }
+h2 { color: var(--cyan) !important; font-size: 1rem !important; letter-spacing: 0.1em; text-transform: uppercase; }
+h3 { color: var(--amber) !important; font-size: 0.9rem !important; }
+
+/* ── Streamlit widget overrides ────────────────────── */
+.stSlider > div > div > div {
+  background: var(--border) !important;
+}
+
+.stButton button {
+  background: var(--surface-2) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border) !important;
+  font-family: var(--font-mono) !important;
+  font-size: 0.85rem !important;
+  border-radius: 2px !important;
+  transition: border-color 0.15s, color 0.15s !important;
+}
+
+.stButton button:hover {
+  border-color: var(--cyan) !important;
+  color: var(--cyan) !important;
+}
+
+.stSelectbox select, .stSelectbox div[data-baseweb] {
+  font-family: var(--font-mono) !important;
+  background: var(--surface-2) !important;
+  color: var(--text) !important;
+}
+
+/* ── Plotly chart background ───────────────────────── */
+.js-plotly-plot .plotly .bg {
+  fill: var(--surface) !important;
+}
+
+/* ── Code blocks ───────────────────────────────────── */
+code, pre {
+  font-family: var(--font-mono) !important;
+  background: var(--surface-2) !important;
+  color: var(--cyan) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 2px !important;
+}
+
+/* ── Dividers ──────────────────────────────────────── */
+hr {
+  border-color: var(--border) !important;
+}
+
+/* ── Expander ──────────────────────────────────────── */
+.streamlit-expanderHeader {
+  font-family: var(--font-mono) !important;
+  font-size: 0.85rem !important;
+  color: var(--muted) !important;
+  background: var(--surface-2) !important;
+  border: 1px solid var(--border) !important;
+}
+
+.streamlit-expanderContent {
+  background: var(--surface-2) !important;
+  border: 1px solid var(--border) !important;
+  border-top: none !important;
+}
+
+/* ── Tab strip ─────────────────────────────────────── */
+.stTabs [data-baseweb="tab-list"] {
+  background: var(--surface) !important;
+  border-bottom: 1px solid var(--border) !important;
+}
+
+.stTabs [data-baseweb="tab"] {
+  font-family: var(--font-mono) !important;
+  font-size: 0.8rem !important;
+  color: var(--muted) !important;
+  background: transparent !important;
+}
+
+.stTabs [aria-selected="true"] {
+  color: var(--cyan) !important;
+  border-bottom: 2px solid var(--cyan) !important;
+}
+
+/* ── Info / warning boxes ──────────────────────────── */
+.stInfo {
+  background: var(--surface-2) !important;
+  border-left-color: var(--cyan) !important;
+  color: var(--text) !important;
+  font-family: var(--font-mono) !important;
+}
+
+.stSuccess {
+  background: var(--surface-2) !important;
+  border-left-color: var(--green) !important;
+  color: var(--text) !important;
+  font-family: var(--font-mono) !important;
+}
+
+.stWarning {
+  background: var(--surface-2) !important;
+  border-left-color: var(--amber) !important;
+  color: var(--text) !important;
+  font-family: var(--font-mono) !important;
+}
+
+/* ── Hackenbush edge colors ────────────────────────── */
+.edge-blue {
+  background: var(--blue-edge);
+  color: #fff;
+  padding: 2px 8px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  border-radius: 2px;
+}
+
+.edge-red {
+  background: var(--red-edge);
+  color: #fff;
+  padding: 2px 8px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  border-radius: 2px;
+}
+
+/* ── Surreal tree node highlight ───────────────────── */
+.surreal-highlight {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+}
